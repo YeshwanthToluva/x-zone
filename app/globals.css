@@ -1,0 +1,199 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #0a0a0b;
+  --ink: #0d0d10;
+  --red: #d62828;
+  --red-hot: #ff3b30;
+  --bone: #f5f4f0;
+  --ash: #8a8a8f;
+  --line: rgba(245, 244, 240, 0.08);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto; /* Lenis handles smoothing */
+  }
+  body {
+    background: var(--void);
+    color: var(--bone);
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--red);
+    color: #0a0a0b;
+  }
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #060607;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a2e;
+    border-radius: 0;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--red);
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1200px] px-6 sm:px-10;
+  }
+  .section-pad {
+    @apply py-24 sm:py-36;
+  }
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.28em] text-red;
+  }
+  .btn-redline {
+    @apply relative inline-flex items-center gap-3 border border-red/70 bg-red/10 px-8 py-4 font-mono text-[13px] uppercase tracking-[0.2em] text-bone transition-all duration-300;
+  }
+  .btn-redline:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: #0a0a0b;
+    box-shadow: 0 0 36px rgba(214, 40, 40, 0.55);
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 border border-line px-5 py-3 font-mono text-[12px] uppercase tracking-[0.18em] text-bone/80 transition-colors duration-300 hover:border-red hover:text-bone;
+  }
+  .track-grid {
+    background-image: linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .hairline {
+    @apply h-px w-full bg-line;
+  }
+}
+
+@layer utilities {
+  .text-glow-red {
+    text-shadow: 0 0 60px rgba(214, 40, 40, 0.35),
+      0 0 18px rgba(214, 40, 40, 0.25);
+  }
+  .text-stroke {
+    -webkit-text-stroke: 1px rgba(245, 244, 240, 0.55);
+    color: transparent;
+  }
+}
+
+/* film grain overlay */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes marquee-rev {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee-track.rev {
+  animation: marquee-rev 56s linear infinite;
+}
+.marquee-mask:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.cursor-blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes scrollcue {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+.scrollcue {
+  animation: scrollcue 1.8s ease-in-out infinite;
+}
+
+/* sound equalizer bars (OVERDRIVE) */
+@keyframes eq {
+  0%,
+  100% {
+    height: 3px;
+  }
+  50% {
+    height: 12px;
+  }
+}
+.eq-bar {
+  height: 12px;
+  animation: eq 0.85s ease-in-out infinite;
+}
+
+/* chamfered HUD panel — cut top-left + bottom-right corners */
+.chamfer {
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .marquee-track.rev,
+  .scrollcue,
+  .cursor-blink,
+  .eq-bar {
+    animation: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
