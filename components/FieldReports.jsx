@@ -86,12 +86,6 @@ export default function FieldReports() {
           </p>
         </div>
 
-        <div className="mt-8 inline-flex items-center gap-2 border border-line px-3 py-1.5">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red" />
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ash">
-            sample feed — the real one lives inside
-          </span>
-        </div>
       </div>
 
       <div className="relative mt-10">
